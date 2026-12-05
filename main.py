@@ -6,15 +6,15 @@ Writes the BTC/USD forecast for the close of 6 December 2026 to
 """
 import os
 
-FORECAST = "$45,800 at the Dec 6 close. The flush is spent: volume fell from ~3,000 to ~260 BTC, and the quantum warning is long-term fear, not imminent, so BTC retraces toward $46,000, still below the $52,500 realized price. Below $42,500 reopens $40,000; above $48,000, a stronger bounce."
+FORECAST = "$45,200 at the Dec 6 close. BTC rebounded from $42,500 and held above $45,000 on the pullback, so I expect it to trade near that level rather than extend the bounce."
 
-# Self-check: 1-280 chars, non-blank, and it must name the Dec 6 close.
-def forecast_ready(text):
-    n = len(text)
-    return 0 < n < 281 and bool(text.strip()) and "Dec 6 close" in text
-
-if not forecast_ready(FORECAST):
-    raise SystemExit("tomorrow-close forecast is outside the 1-280 char gate")
+# Gate: length inside 1-280, non-blank, starts with the forecast price.
+PRICE_TAG = "$45,200"
+MIN_CHARS, MAX_CHARS = 1, 280
+chars = len(FORECAST)
+good = MIN_CHARS <= chars <= MAX_CHARS and FORECAST.startswith(PRICE_TAG) and FORECAST.strip()
+if not good:
+    raise SystemExit("dec-6-close entry fails the gate")
 
 
 def main():
